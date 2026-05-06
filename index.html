@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>從魏晉志怪到現代行銷：《搜神記》廣告改編指南</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            900: '#1a1a1a', // 墨黑
+                            800: '#2d3748',
+                            gold: '#c5a059', // 古銅金
+                            light: '#f5f5f0', // 米白紙質
+                            accent: '#8e2800' // 朱印紅
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f5f5f0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d0d0d0' fill-opacity='0.2'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .prompt-box {
+            position: relative;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #c5a059;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 0.8rem;
+        }
+        .copy-btn:hover { background: rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body class="font-sans text-brand-900 leading-relaxed overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-brand-light/90 backdrop-blur border-b border-gray-300 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="font-serif font-bold text-xl tracking-wider text-brand-900">
+                    <i class="fa-solid fa-scroll text-brand-gold mr-2"></i>搜神記 x 現代行銷
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#intro" class="hover:text-brand-gold transition">前言</a>
+                    <a href="#philosophy" class="hover:text-brand-gold transition">改編心法</a>
+                    <a href="#sop" class="hover:text-brand-gold transition">標準四步驟</a>
+                    <a href="#cases" class="hover:text-brand-gold transition">實戰案例</a>
+                    <a href="#ai-workflow" class="hover:text-brand-gold transition">AI 協作</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="intro" class="pt-32 pb-20 px-4 text-center border-b border-gray-300 relative">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-brand-gold/10 to-transparent -z-10"></div>
+        <div class="max-w-4xl mx-auto fade-in-up">
+            <p class="text-brand-accent font-serif tracking-widest text-sm mb-4 border-b border-brand-accent inline-block pb-1">跨界實戰指南</p>
+            <h1 class="text-4xl md:text-6xl font-serif font-black mb-6 leading-tight">
+                從魏晉志怪到<br><span class="text-brand-gold">現代行銷</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                跳脫傳統考據，發掘古典文學的變現潛力。將一千七百多年前的志怪故事，轉化為擊中現代人痛點的現象級廣告。
+            </p>
+            <div class="flex justify-center gap-4 text-sm text-gray-500 mb-8">
+                <span><i class="fa-solid fa-user-tie mr-1"></i> 廣告創意人</span>
+                <span><i class="fa-solid fa-pen-nib mr-1"></i> 編劇企劃</span>
+                <span><i class="fa-solid fa-lightbulb mr-1"></i> 內容創作者</span>
+            </div>
+            <a href="#philosophy" class="inline-block bg-brand-900 text-white px-8 py-3 rounded shadow hover:bg-brand-800 transition duration-300">
+                開始學習 <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Part 1: Philosophy -->
+    <section id="philosophy" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-in-up">
+            <h2 class="text-3xl font-serif font-bold mb-4">第一部分：心法與原則</h2>
+            <p class="text-gray-600">「借屍還魂」的改編哲學——借志怪的殼，還現代人情感的魂。</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Principle 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition duration-300 fade-in-up group">
+                <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">1. 提煉「核心母題」</h3>
+                <p class="text-gray-600 text-sm mb-4">不要被故事裡的「妖怪」迷惑。剝去神怪外衣後，真正討論的議題為何？</p>
+                <div class="bg-gray-50 p-3 rounded text-sm border-l-2 border-brand-accent">
+                    <strong>舉例：</strong>狐妖報恩的核心不是動物變人，而是「超越階級的純粹回報」。
+                </div>
+            </div>
+            
+            <!-- Principle 2 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition duration-300 fade-in-up group" style="transition-delay: 0.1s;">
+                <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-masks-theater"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">2. 尋找「現代語境對位」</h3>
+                <p class="text-gray-600 text-sm mb-4">古人怕猛獸、怕惡鬼。現代人怕失業、怕孤獨、怕容貌焦慮。</p>
+                <div class="bg-gray-50 p-3 rounded text-sm border-l-2 border-brand-accent">
+                    <strong>訣竅：</strong>讓古代的「鬼怪」，隱喻現代社會的「焦慮」。
+                </div>
+            </div>
+
+            <!-- Principle 3 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition duration-300 fade-in-up group" style="transition-delay: 0.2s;">
+                <div class="w-14 h-14 bg-brand-gold/10 text-brand-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">3. 產品化身為「法寶」</h3>
+                <p class="text-gray-600 text-sm mb-4">原典中凡人靠符咒神劍解圍。在廣告中，品牌產品即是降妖除魔的法寶。</p>
+                <div class="bg-gray-50 p-3 rounded text-sm border-l-2 border-brand-accent">
+                    <strong>定位：</strong>產品必須成為推動劇情轉折、解決核心衝突的關鍵。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 2: SOP -->
+    <section id="sop" class="py-20 px-4 bg-white border-y border-gray-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl font-serif font-bold mb-4">第二部分：改編標準四步驟 (S.O.P)</h2>
+                <p class="text-gray-600">跟著這套工作流，將古文轉化為吸睛腳本。</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between relative fade-in-up">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-10 transform -translate-y-1/2"></div>
+                
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center mb-8 md:mb-0 relative bg-white px-4">
+                    <div class="w-12 h-12 bg-brand-900 text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg shadow-brand-900/30">1</div>
+                    <h4 class="font-bold mb-2">解讀文本 (Decode)</h4>
+                    <p class="text-sm text-gray-500 text-center max-w-[200px]">找出故事原點、主角動機與衝突來源。</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center mb-8 md:mb-0 relative bg-white px-4">
+                    <div class="w-12 h-12 bg-brand-900 text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg shadow-brand-900/30">2</div>
+                    <h4 class="font-bold mb-2">置換場景 (Replace)</h4>
+                    <p class="text-sm text-gray-500 text-center max-w-[200px]">深山老林替換成辦公室、捷運或元宇宙。</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center mb-8 md:mb-0 relative bg-white px-4">
+                    <div class="w-12 h-12 bg-brand-900 text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg shadow-brand-900/30">3</div>
+                    <h4 class="font-bold mb-2">設計鉤子 (Hook)</h4>
+                    <p class="text-sm text-gray-500 text-center max-w-[200px]">利用志怪的「獵奇性」作開場前三秒吸睛。</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="flex flex-col items-center relative bg-white px-4">
+                    <div class="w-12 h-12 bg-brand-gold text-white rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg shadow-brand-gold/30"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="font-bold mb-2">品牌昇華 (Resolution)</h4>
+                    <p class="text-sm text-gray-500 text-center max-w-[200px]">產品出場解決問題，順勢帶出 Slogan。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 3: Cases (Interactive Tabs) -->
+    <section id="cases" class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12 fade-in-up">
+            <h2 class="text-3xl font-serif font-bold mb-4">第三部分：實戰案例推演</h2>
+            <p class="text-gray-600">點擊下方標籤，查看經典名篇如何變身現代廣告。</p>
+        </div>
+
+        <div class="fade-in-up">
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap border-b border-gray-300 mb-8" role="tablist">
+                <button class="tab-btn flex-1 py-4 px-4 text-center font-bold border-b-2 border-brand-gold text-brand-900 transition focus:outline-none" onclick="openTab(event, 'case1')">
+                    <i class="fa-solid fa-ghost mr-2"></i>案例一：宋定伯賣鬼
+                </button>
+                <button class="tab-btn flex-1 py-4 px-4 text-center font-bold border-b-2 border-transparent text-gray-400 hover:text-brand-gold transition focus:outline-none" onclick="openTab(event, 'case2')">
+                    <i class="fa-solid fa-shield-cat mr-2"></i>案例二：李寄斬蛇
+                </button>
+                <button class="tab-btn flex-1 py-4 px-4 text-center font-bold border-b-2 border-transparent text-gray-400 hover:text-brand-gold transition focus:outline-none" onclick="openTab(event, 'case3')">
+                    <i class="fa-regular fa-gem mr-2"></i>案例三：韓憑夫婦
+                </button>
+            </div>
+
+            <!-- Tab Content 1 -->
+            <div id="case1" class="tab-content active bg-white p-6 md:p-10 rounded-xl shadow-sm border border-gray-200">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-book text-gray-400 mr-2"></i>原典解析</h3>
+                        <p class="mb-2"><strong>故事簡介：</strong> 少年宋定伯夜行遇鬼，他不但不怕，反而騙鬼說自己也是新鬼。一路上套出鬼的弱點（怕人的唾液），最後把鬼變成一隻羊，賣了五百錢。</p>
+                        <p class="mb-2"><strong>核心母題：</strong> 智勝恐懼、扮豬吃老虎、打破對權威（未知事物）的恐懼。</p>
+                        <p><strong>適合產業：</strong> 口腔清潔用品、防詐騙應用程式。</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="font-serif text-2xl font-bold mb-4 text-brand-gold"><i class="fa-solid fa-film mr-2"></i>廣告改編：漱口水品牌</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li><strong>場景：</strong> 現代都市，加班到深夜的靈異辦公大樓電梯。</li>
+                            <li><strong>開場：</strong> 男主角深夜搭電梯，走進一個臉色慘白的女鬼。</li>
+                            <li><strong>衝突：</strong> 女鬼靠近嗅了嗅。男主角內心恐懼但強裝鎮定，想起「鬼沒有人氣」的傳說。</li>
+                            <li><strong>法寶介入：</strong> 立刻掏出【極致薄荷漱口水】灌了一口。</li>
+                            <li><strong>高潮反轉：</strong> 男轉頭對女鬼呼氣（冰雪暴風特效）。女鬼被超強冰寒之氣噴到，以為男主角是「千年老冰鬼」，嚇得鞠躬喊大哥。</li>
+                            <li class="mt-4 pt-4 border-t border-gray-300 text-lg font-bold text-center text-brand-accent">
+                                "XX漱口水，冷冽清新，連鬼都敬你三分。"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2 -->
+            <div id="case2" class="tab-content bg-white p-6 md:p-10 rounded-xl shadow-sm border border-gray-200">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-book text-gray-400 mr-2"></i>原典解析</h3>
+                        <p class="mb-2"><strong>故事簡介：</strong> 閩中庸嶺巨蛇作祟，需吃童女。少女李寄自告奮勇，帶劍與獵狗，用計謀與勇氣斬殺巨蛇，為民除害。</p>
+                        <p class="mb-2"><strong>核心母題：</strong> 女性力量、打破宿命、弱者戰勝龐然大物、拒絕被獻祭。</p>
+                        <p><strong>適合產業：</strong> 運動品牌、女性科技產品、求職平台。</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="font-serif text-2xl font-bold mb-4 text-brand-gold"><i class="fa-solid fa-film mr-2"></i>廣告改編：女性運動裝備</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li><strong>場景：</strong> 充滿壓迫感的現代職場/競技場（賽博龐克風）。</li>
+                            <li><strong>開場：</strong> 旁白「規矩說，妳不夠高...」。巨大黑影（社會偏見巨蛇）盤踞都市，其他女性低頭躲避。</li>
+                            <li><strong>法寶介入：</strong> 現代版「李寄」登場，穿著【專屬訓練服與跑鞋】。裝備即是她的武器。</li>
+                            <li><strong>迎戰高潮：</strong> 巨蛇撲來，她不退反進。特寫跑鞋抓地力。每一次跳躍揮拳，都將偏見黑影擊碎。她站在高處俯瞰，眼神堅定。</li>
+                            <li class="mt-4 pt-4 border-t border-gray-300 text-lg font-bold text-center text-brand-accent">
+                                "別等英雄來救，自己斬斷規矩。XX裝備，妳的專屬利刃。"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 3 -->
+            <div id="case3" class="tab-content bg-white p-6 md:p-10 rounded-xl shadow-sm border border-gray-200">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-book text-gray-400 mr-2"></i>原典解析</h3>
+                        <p class="mb-2"><strong>故事簡介：</strong> 宋康王霸占韓憑之妻何氏，兩人先後殉情。暴君故意將墳墓隔開。不久，兩墓長出大樹，根枝在地下空中交錯相連，人稱「相思樹」。</p>
+                        <p class="mb-2"><strong>核心母題：</strong> 永恆的愛、不屈服於強權的承諾、超越生死與物質阻隔的羈絆。</p>
+                        <p><strong>適合產業：</strong> 頂級珠寶、婚戒品牌。</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="font-serif text-2xl font-bold mb-4 text-brand-gold"><i class="fa-solid fa-film mr-2"></i>廣告改編：高端訂製鑽戒</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li><strong>場景：</strong> 魔幻寫實都市，充滿冰冷的幾何線條與物理阻隔。</li>
+                            <li><strong>開場：</strong> 男女主角身處兩座緩緩向反方向移動的冰冷建築（隱喻阻礙）。隔著深淵遙遙相望。</li>
+                            <li><strong>法寶介入：</strong> 兩人眼神堅定，舉起手，無名指戴著【XX訂製鑽戒】。</li>
+                            <li><strong>高潮跨越：</strong> 鑽石折射耀眼光芒，實體化生長出「光之藤蔓」。藤蔓跨越深淵在空中交纏成發光橋樑。任憑建築拉扯，光樹紋絲不動。特寫鑽石堅硬與純粹。</li>
+                            <li class="mt-4 pt-4 border-t border-gray-300 text-lg font-bold text-center text-brand-accent">
+                                "任憑世間阻隔，唯愛堅不可摧。XX鑽戒，見證永恆相思。"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Part 4: AI Workflow -->
+    <section id="ai-workflow" class="py-20 px-4 bg-[#1a1a1a] text-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl font-serif font-bold mb-4 text-brand-gold"><i class="fa-solid fa-robot mr-3"></i>第四部分：AI 協作實戰工作流</h2>
+                <p class="text-gray-400">加速「古今轉換」，運用 AI 模型解碼文言文並生成分鏡圖。</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Step 1 & 2 -->
+                <div class="grid md:grid-cols-2 gap-8 fade-in-up">
+                    <div class="bg-brand-800 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-2 text-brand-gold">1. 文本解碼與母題萃取</h4>
+                        <p class="text-sm text-gray-300 mb-4">利用 LLM 快速克服文言文障礙，進行結構化分析。</p>
+                        <div class="prompt-box text-sm">
+                            <button class="copy-btn" onclick="copyText(this, '請作為一位資深的文學與廣告雙棲專家。閱讀以下《搜神記》原文：[貼上原文]。請完成：1. 用白話文簡述故事。2. 提煉 2 個核心情感母題。3. 針對母題，列舉 3 種現代人會面臨的類似焦慮或困境。')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            請作為一位資深的文學與廣告雙棲專家。閱讀以下《搜神記》原文：[貼上原文]。<br><br>請完成：<br>1. 用白話文簡述故事。<br>2. 提煉 2 個核心情感母題。<br>3. 針對母題，列舉 3 種現代人會面臨的類似焦慮或困境。
+                        </div>
+                    </div>
+                    <div class="bg-brand-800 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-2 text-brand-gold">2. 跨界腦力激盪</h4>
+                        <p class="text-sm text-gray-300 mb-4">將「古代神怪」替換為「現代痛點」，並結合指定產品。</p>
+                        <div class="prompt-box text-sm">
+                            <button class="copy-btn" onclick="copyText(this, '我們要將上述故事改編為『[填入產品]』的 30 秒廣告。保留原故事『[填入母題]』的核心。請幫我設計 3 個現代場景，並規定該產品必須是主角獲勝的『法寶』。')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            我們要將上述故事改編為『[填入產品]』的 30 秒廣告。保留原故事『[填入母題]』的核心。<br><br>請幫我設計 3 個現代場景，並規定該產品必須是主角獲勝的『法寶』。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-brand-800 p-6 rounded-lg fade-in-up">
+                    <h4 class="text-xl font-bold mb-2 text-brand-gold">3. 概念視覺與情緒板 (Concept Art & Moodboard)</h4>
+                    <p class="text-sm text-gray-300 mb-4">在製作詳細分鏡前，先利用 Midjourney 等工具生成單張高質感的概念圖，確定整支廣告的美術風格 (Art Direction)。</p>
+                    <div class="prompt-box text-xs">
+                        <button class="copy-btn" onclick="copyText(this, 'Cinematic shot, hyper-realistic. Two massive brutalist concrete buildings moving apart over a dark abyss. A glowing, translucent vine made of pure diamond light bridges the gap between the buildings. Dark and moody atmosphere, contrasting with the brilliant white light. 8k, Unreal Engine 5 render --ar 16:9')"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <span class="text-gray-400">// 概念圖咒語範例（相思樹鑽戒）</span><br>
+                        Cinematic shot, hyper-realistic. Two massive brutalist concrete buildings moving apart over a dark abyss. A glowing, translucent vine made of pure diamond light bridges the gap between the buildings. Dark and moody atmosphere, contrasting with the brilliant white light. 8k, Unreal Engine 5 render --ar 16:9
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-brand-800 p-6 rounded-lg fade-in-up">
+                    <h4 class="text-xl font-bold mb-2 text-brand-gold">4. AI 繪製連續分鏡圖 (Sequential Storyboarding)</h4>
+                    <p class="text-sm text-gray-300 mb-4">這是在向客戶提案時的關鍵。必須運用<strong>「鏡頭語言」</strong>與<strong>「指定畫風」</strong>來維持畫面與風格的一致性。</p>
+                    
+                    <div class="bg-brand-900 p-4 rounded text-sm text-gray-400 mb-4 border border-gray-700">
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>畫風控制：</strong> <code>Storyboard sketch style, black and white pencil drawing, dynamic comic style</code></li>
+                            <li><strong>鏡頭語言：</strong> <code>Extreme Wide Shot (大遠景)</code>, <code>Extreme Close-Up (極致特寫)</code>, <code>Low Angle (仰角)</code>, <code>Over-the-Shoulder shot (過肩鏡頭)</code></li>
+                        </ul>
+                    </div>
+
+                    <p class="text-sm text-gray-300 mb-2">以「相思樹鑽戒」連環分鏡為例 (Midjourney 提示詞)：</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="prompt-box text-xs mt-0 mb-0">
+                            <button class="copy-btn" onclick="copyText(this, 'Storyboard sketch style. Extreme Wide Shot. Two brutalist concrete buildings separating. A dark abyss between them. A man and a woman standing on the edges, reaching out to each other. --ar 16:9')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <span class="text-gray-400">// Frame 1: 開場大遠景</span><br>
+                            Storyboard sketch style. Extreme Wide Shot. Two brutalist concrete buildings separating. A dark abyss between them. A man and a woman standing on the edges, reaching out to each other. --ar 16:9
+                        </div>
+                        <div class="prompt-box text-xs mt-0 mb-0">
+                            <button class="copy-btn" onclick="copyText(this, 'Storyboard sketch style. Extreme Close-Up on the hands. The man and woman are wearing matching sparkling diamond rings. The rings emit a strong, magical light. --ar 16:9')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <span class="text-gray-400">// Frame 2: 戒指極致特寫</span><br>
+                            Storyboard sketch style. Extreme Close-Up on the hands. The man and woman are wearing matching sparkling diamond rings. The rings emit a strong, magical light. --ar 16:9
+                        </div>
+                        <div class="prompt-box text-xs mt-0 mb-0">
+                            <button class="copy-btn" onclick="copyText(this, 'Storyboard sketch style. Low Angle shot. Glowing, translucent vines made of pure light erupt from the rings, crossing the abyss and intertwining tightly in the sky. --ar 16:9')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <span class="text-gray-400">// Frame 3: 奇幻高潮</span><br>
+                            Storyboard sketch style. Low Angle shot. Glowing, translucent vines made of pure light erupt from the rings, crossing the abyss and intertwining tightly in the sky. --ar 16:9
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-brand-900/50 p-4 rounded text-sm text-gray-300 border-l-4 border-brand-gold">
+                        <i class="fa-solid fa-lightbulb text-brand-gold mr-2"></i><strong>實戰小提醒：</strong>完成圖片生成後，將這些圖片拖曳至 PPT、Figma 或 Canva 中，排版成網格狀，並在下方附加上對應的旁白與音效說明即可。
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-brand-800 p-6 rounded-lg fade-in-up">
+                    <h4 class="text-xl font-bold mb-2 text-brand-gold">5. 腳本格式化與對白潤飾</h4>
+                    <p class="text-sm text-gray-300 mb-4">最後一步是讓 AI 協助輸出符合業界標準的雙欄式（畫面 / 音效對白）腳本表格。</p>
+                    <div class="prompt-box text-sm">
+                        <button class="copy-btn" onclick="copyText(this, '請將我們確認的『光之藤蔓橋樑』概念，擴寫成一份標準的 30 秒廣告分鏡腳本表格，欄位包含：秒數、鏡頭語言、畫面描述 (Video)、旁白與音效 (Audio)。')"><i class="fa-regular fa-copy"></i> Copy</button>
+                        請將我們確認的『光之藤蔓橋樑』概念，擴寫成一份標準的 30 秒廣告分鏡腳本表格，欄位包含：秒數、鏡頭語言、畫面描述 (Video)、旁白與音效 (Audio)。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Conclusion -->
+    <footer class="py-12 px-4 text-center border-t border-gray-300 bg-brand-light">
+        <div class="max-w-3xl mx-auto fade-in-up">
+            <h2 class="text-2xl font-serif font-bold mb-4">結語</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+                《搜神記》不僅是古代的神話傳說，更是古人對世界最浪漫、最狂野的想像體現。<br><br>
+                行銷的本質是溝通，而最高效的溝通方式就是「說一個好故事」。當創意發想陷入瓶頸時，向古典志怪文學借鏡，並結合當代強大的 AI 文字與圖像生成工具，將奇幻的敘事外衣穿在現代消費痛點之上，便能創造出既具備文化底蘊，又能精準引發共鳴的現象級廣告作品。
+            </p>
+            <p class="text-sm text-gray-400">© Interactive Guide generated for Marketing & Creative Teams.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Hide all tab contents
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active styling from all buttons
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("border-brand-gold", "text-brand-900");
+                tablinks[i].classList.add("border-transparent", "text-gray-400");
+            }
+            
+            // Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.remove("border-transparent", "text-gray-400");
+            evt.currentTarget.classList.add("border-brand-gold", "text-brand-900");
+        }
+
+        // Copy to clipboard functionality
+        function copyText(buttonElement, textToCopy) {
+            // Use fallback method for better compatibility in iframes
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            // Prevent scrolling to bottom of page in MS Edge.
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                const originalText = buttonElement.innerHTML;
+                buttonElement.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                buttonElement.style.background = 'rgba(74, 222, 128, 0.2)'; // Tailwind green-400 opacity
+                
+                setTimeout(() => {
+                    buttonElement.innerHTML = originalText;
+                    buttonElement.style.background = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Unable to copy', err);
+            }
+            textArea.remove();
+        }
+
+        // Intersection Observer for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
